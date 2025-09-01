@@ -1,0 +1,237 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Hotel Luxury Design System - Premium Glassmorphism Theme */
+
+@layer base {
+  :root {
+    /* Core Background & Text */
+    --background: 0 0% 98%;
+    --foreground: 220 15% 20%;
+
+    /* Luxury Gold Primary */
+    --primary: 45 85% 47%;
+    --primary-foreground: 0 0% 98%;
+    --primary-glow: 45 100% 65%;
+
+    /* Deep Navy Secondary */
+    --secondary: 220 30% 15%;
+    --secondary-foreground: 0 0% 98%;
+
+    /* Glassmorphism Elements */
+    --card: 0 0% 100%;
+    --card-foreground: 220 15% 20%;
+    --glass: 0 0% 100% / 0.8;
+    --glass-border: 0 0% 100% / 0.2;
+
+    /* Interactive Elements */
+    --popover: 0 0% 98%;
+    --popover-foreground: 220 15% 20%;
+    
+    --muted: 220 5% 95%;
+    --muted-foreground: 220 10% 60%;
+
+    --accent: 45 85% 47%;
+    --accent-foreground: 0 0% 98%;
+
+    /* Status Colors */
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 0 0% 98%;
+    --success: 120 60% 45%;
+    --success-foreground: 0 0% 98%;
+
+    /* Form Elements */
+    --border: 220 10% 90%;
+    --input: 220 10% 95%;
+    --ring: 45 85% 47%;
+
+    /* Premium Gradients */
+    --gradient-luxury: linear-gradient(135deg, hsl(45 85% 47%), hsl(45 100% 65%));
+    --gradient-hero: linear-gradient(135deg, hsl(220 30% 15% / 0.9), hsl(45 85% 47% / 0.1));
+    --gradient-glass: linear-gradient(135deg, hsl(0 0% 100% / 0.1), hsl(0 0% 100% / 0.05));
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 100% / 0.8), hsl(220 5% 95% / 0.6));
+
+    /* Premium Shadows */
+    --shadow-luxury: 0 25px 50px -12px hsl(45 85% 47% / 0.25);
+    --shadow-glass: 0 8px 32px hsl(0 0% 0% / 0.1);
+    --shadow-card: 0 4px 24px hsl(0 0% 0% / 0.06);
+    --shadow-hover: 0 12px 40px hsl(0 0% 0% / 0.15);
+
+    /* Animations */
+    --transition-luxury: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-smooth: all 0.3s ease-out;
+
+    --radius: 1rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* Dark Mode - Luxury Night Theme */
+    --background: 220 30% 8%;
+    --foreground: 0 0% 95%;
+
+    --primary: 45 100% 65%;
+    --primary-foreground: 220 30% 8%;
+    --primary-glow: 45 85% 47%;
+
+    --secondary: 220 15% 25%;
+    --secondary-foreground: 0 0% 95%;
+
+    --card: 220 25% 12%;
+    --card-foreground: 0 0% 95%;
+    --glass: 220 25% 12% / 0.8;
+    --glass-border: 0 0% 100% / 0.1;
+
+    --popover: 220 25% 12%;
+    --popover-foreground: 0 0% 95%;
+
+    --muted: 220 20% 18%;
+    --muted-foreground: 220 10% 65%;
+
+    --accent: 45 100% 65%;
+    --accent-foreground: 220 30% 8%;
+
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 220 20% 20%;
+    --input: 220 20% 18%;
+    --ring: 45 100% 65%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    background: linear-gradient(135deg, hsl(var(--background)), hsl(var(--muted)));
+  }
+
+  /* Premium Typography */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold tracking-tight;
+  }
+  
+  h1 {
+    @apply text-4xl md:text-5xl lg:text-6xl;
+  }
+  
+  h2 {
+    @apply text-3xl md:text-4xl lg:text-5xl;
+  }
+  
+  h3 {
+    @apply text-2xl md:text-3xl;
+  }
+
+  /* Glassmorphism Utilities */
+  .glass {
+    background: hsl(var(--glass));
+    backdrop-filter: blur(20px);
+    border: 1px solid hsl(var(--glass-border));
+  }
+
+  .glass-card {
+    background: var(--gradient-glass);
+    backdrop-filter: blur(24px);
+    border: 1px solid hsl(var(--glass-border));
+    box-shadow: var(--shadow-glass);
+  }
+
+  /* Premium Button Styles */
+  .btn-luxury {
+    background: var(--gradient-luxury);
+    box-shadow: var(--shadow-luxury);
+    transition: var(--transition-luxury);
+  }
+
+  .btn-luxury:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+  }
+
+  /* Smooth Animations */
+  .animate-fade-up {
+    animation: fade-up 0.6s ease-out;
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.4s ease-out;
+  }
+
+  .animate-scale-in {
+    animation: scale-in 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--muted));
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary));
+    border-radius: 4px;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
